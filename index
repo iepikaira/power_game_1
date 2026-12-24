@@ -1,0 +1,1249 @@
+<!--
+iEpikaira | Κρίση στο καλώδιο — ΕΚΔΟΣΗ ΣΥΝΔΥΑΣΜΕΝΗ
+Μέρος Α: Πέντε Ημέρες (το αρχικό παιχνίδι, βελτιωμένο)
+Μέρος Β: Η Νύχτα της Κρίσης (συνέχεια με δικές σου αποφάσεις)
+Blogger-ready: επικόλλησε σε άρθρο ή σε gadget HTML/JavaScript.
+Διατήρησε το CONFIG.logEndpoint κενό εκτός αν έχεις δικό σου endpoint.
+-->
+<div id="iep-cable-crisis" lang="el">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700&display=swap');
+#iep-cable-crisis {
+--kk-bg:#080d13; --kk-panel:#101923; --kk-ink:#edf1f3; --kk-muted:#9aa8b3; --kk-soft:#667783;
+--kk-line:rgba(190,208,218,.15); --kk-gold:#d7b477; --kk-gold-bright:#f0d39a; --kk-cyan:#7ebdca;
+--kk-danger:#ff3d5a; --kk-ok:#2ee6a8; --kk-info:#38b6ff; --kk-warn:#ffb020;
+--kk-max:980px; --kk-radar-color:#2ee6a8; --kk-sweep-speed:3.4s;
+position:relative; isolation:isolate; display:block; width:100%; max-width:var(--kk-max); margin:22px auto;
+overflow:hidden; border:1px solid rgba(192,211,222,.18); border-radius:20px;
+background:radial-gradient(ellipse at 82% 4%, rgba(52,86,103,.22), transparent 34%), linear-gradient(150deg,#0d1721 0%, var(--kk-bg) 55%, #080b10 100%);
+color:var(--kk-ink); font-family:'Roboto',Arial,sans-serif; font-size:16px; line-height:1.55; text-align:left;
+box-shadow:0 24px 70px rgba(0,0,0,.34); -webkit-font-smoothing:antialiased;
+}
+#iep-cable-crisis, #iep-cable-crisis * { box-sizing:border-box; }
+#iep-cable-crisis button, #iep-cable-crisis a { font:inherit; }
+#iep-cable-crisis button { -webkit-tap-highlight-color:transparent; }
+#iep-cable-crisis .kk-shell { position:relative; }
+#iep-cable-crisis .kk-grain {
+position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.05;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#iep-cable-crisis .kk-topline {
+display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:10px 24px;
+border-bottom:1px solid var(--kk-line); background:rgba(5,10,15,.55); color:var(--kk-muted);
+font:600 10px/1.3 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.18em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-brand { display:inline-flex; align-items:center; gap:9px; color:var(--kk-ink); white-space:nowrap; }
+#iep-cable-crisis .kk-brand-mark {
+display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--kk-gold);
+box-shadow:0 0 13px rgba(215,180,119,.72);
+}
+#iep-cable-crisis .kk-topnote { text-align:right; }
+#iep-cable-crisis .kk-hero {
+position:relative; display:flex; align-items:flex-end; width:100%; max-width:100%; min-width:0;
+min-height:290px; aspect-ratio:16/7.8; overflow:hidden; background-color:#152431;
+background-position:center 48%; background-repeat:no-repeat; background-size:cover;
+transition:background-image .35s ease;
+}
+#iep-cable-crisis .kk-hero::before {
+position:absolute; inset:0; z-index:0;
+background:linear-gradient(90deg, rgba(4,9,14,.88) 0%, rgba(4,9,14,.58) 48%, rgba(4,9,14,.08) 100%),
+linear-gradient(0deg, rgba(4,9,14,.94) 0%, rgba(4,9,14,.12) 65%, rgba(4,9,14,.2) 100%);
+content:'';
+}
+#iep-cable-crisis .kk-hero::after {
+position:absolute; inset:0; z-index:0; border-bottom:1px solid rgba(255,255,255,.16);
+background:repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(255,255,255,.018) 4px);
+content:''; pointer-events:none;
+}
+#iep-cable-crisis .kk-hero-content { position:relative; z-index:1; width:min(760px,100%); padding:34px 34px 28px; }
+#iep-cable-crisis .kk-kicker {
+display:flex; align-items:center; gap:10px; margin:0 0 13px; color:var(--kk-gold-bright);
+font:700 11px/1.35 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.2em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-live-dot {
+position:relative; display:inline-block; width:7px; height:7px; flex:0 0 7px; border-radius:50%;
+background:#d7b477; box-shadow:0 0 0 4px rgba(215,180,119,.12), 0 0 14px rgba(215,180,119,.8);
+}
+#iep-cable-crisis .kk-hero h1 {
+max-width:720px; margin:0; color:#fff;
+font:800 clamp(42px,7vw,76px)/.94 'Roboto Condensed','Arial Narrow',sans-serif;
+letter-spacing:-.025em; text-transform:uppercase; text-shadow:0 3px 24px rgba(0,0,0,.4);
+}
+#iep-cable-crisis .kk-hero-sub { max-width:590px; margin:15px 0 0; color:rgba(239,244,246,.88); font-size:clamp(13px,1.8vw,16px); line-height:1.5; }
+#iep-cable-crisis .kk-hero-stamp {
+position:absolute; right:24px; bottom:23px; z-index:2; display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+color:rgba(242,245,246,.82); font:600 10px/1.35 'Roboto Condensed','Arial Narrow',sans-serif;
+letter-spacing:.16em; text-align:right; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-hero-stamp strong { color:var(--kk-gold-bright); font-size:12px; letter-spacing:.2em; }
+#iep-cable-crisis .kk-dashboard {
+display:flex; align-items:center; gap:16px; padding:14px 24px 12px;
+border-bottom:1px solid var(--kk-line); background:rgba(7,12,18,.88);
+}
+#iep-cable-crisis .kk-radar {
+position:relative; flex:0 0 86px; width:86px; height:86px; border-radius:50%;
+border:1px solid rgba(46,230,168,.25);
+background:radial-gradient(circle, rgba(46,230,168,.05) 0%, rgba(8,13,19,.95) 75%);
+box-shadow:inset 0 0 22px rgba(46,230,168,.08), 0 0 18px rgba(46,230,168,.08);
+overflow:hidden;
+}
+#iep-cable-crisis .kk-radar-rings {
+position:absolute; inset:8px; border-radius:50%;
+background:repeating-radial-gradient(circle, rgba(46,230,168,.28) 0 1px, transparent 1px 17px);
+}
+#iep-cable-crisis .kk-radar-sweep {
+position:absolute; inset:0; border-radius:50%;
+background:conic-gradient(from 0deg, var(--kk-radar-color), transparent 68deg);
+animation:kk-sweep var(--kk-sweep-speed) linear infinite; opacity:.85;
+}
+@keyframes kk-sweep { to { transform:rotate(360deg); } }
+#iep-cable-crisis .kk-radar-blip {
+position:absolute; width:6px; height:6px; border-radius:50%; background:var(--kk-radar-color);
+box-shadow:0 0 12px var(--kk-radar-color); animation:kk-blip 1.3s ease-in-out infinite;
+}
+@keyframes kk-blip { 0%,100%{opacity:1;} 50%{opacity:.35;} }
+#iep-cable-crisis .kk-radar-label {
+position:absolute; left:50%; bottom:6px; transform:translateX(-50%);
+font:700 8px/1 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.22em;
+color:var(--kk-radar-color); text-transform:uppercase;
+}
+#iep-cable-crisis .kk-meters { flex:1 1 auto; min-width:0; display:grid; gap:9px; }
+#iep-cable-crisis .kk-meter { display:grid; grid-template-columns:96px minmax(0,1fr) 44px; align-items:center; gap:10px; }
+#iep-cable-crisis .kk-meter-name {
+color:#c8d1d6; font:700 10px/1.2 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.12em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-meter-track { height:6px; overflow:hidden; border-radius:99px; background:rgba(183,199,208,.14); }
+#iep-cable-crisis .kk-meter-fill { height:100%; border-radius:inherit; transition:width .6s cubic-bezier(.6,0,.3,1); }
+#iep-cable-crisis .kk-meter-fill.kk-tension { background:linear-gradient(90deg,#2ee6a8,#ffb020,#ff3d5a); }
+#iep-cable-crisis .kk-meter-fill.kk-diplo { background:linear-gradient(90deg,#38b6ff,#7ebdca); }
+#iep-cable-crisis .kk-meter-fill.kk-deter { background:linear-gradient(90deg,#d7b477,#f0d39a); }
+#iep-cable-crisis .kk-meter-value {
+color:var(--kk-gold-bright); font:700 11px/1 'Roboto Condensed','Arial Narrow',sans-serif; text-align:right;
+}
+#iep-cable-crisis .kk-statusline {
+display:flex; align-items:center; gap:8px; margin-top:2px; padding-top:8px; border-top:1px dashed var(--kk-line);
+font:700 10px/1.2 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.14em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-status-dot {
+width:8px; height:8px; border-radius:50%; background:var(--kk-ok); box-shadow:0 0 10px var(--kk-ok);
+animation:kk-blip 1.6s infinite;
+}
+#iep-cable-crisis .kk-progress-wrap { padding:13px 24px 12px; border-bottom:1px solid var(--kk-line); background:rgba(7,12,18,.82); }
+#iep-cable-crisis .kk-progress-track { height:3px; overflow:hidden; border-radius:3px; background:rgba(183,199,208,.15); }
+#iep-cable-crisis .kk-progress-fill {
+width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#9d8255,var(--kk-gold-bright));
+box-shadow:0 0 13px rgba(215,180,119,.42); transition:width .45s ease;
+}
+#iep-cable-crisis .kk-progress-meta {
+display:flex; justify-content:space-between; gap:12px; margin-top:7px; color:var(--kk-soft);
+font:600 10px/1.3 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.14em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-progress-meta span:last-child { color:var(--kk-muted); text-align:right; }
+#iep-cable-crisis .kk-board {
+position:relative; isolation:isolate; overflow:hidden;
+min-height:290px; padding:clamp(22px,4vw,42px);
+background:linear-gradient(180deg, rgba(8,13,19,.66), rgba(8,13,19,.72));
+}
+#iep-cable-crisis .kk-board::before {
+content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+background-image:linear-gradient(90deg,rgba(6,11,17,.88),rgba(6,11,17,.66) 55%,rgba(6,11,17,.78)),var(--kk-board-image,none);
+background-size:cover; background-position:center; background-repeat:no-repeat;
+opacity:.72; transform:scale(1.015); transition:opacity .35s ease,filter .35s ease;
+filter:saturate(.62) contrast(1.08);
+}
+#iep-cable-crisis .kk-board > * { position:relative; z-index:1; }
+#iep-cable-crisis .kk-board.kk-has-photo::before { opacity:.9; }
+#iep-cable-crisis .kk-image-credits { grid-column:1 / -1; margin-top:4px; border-top:1px solid var(--kk-line); color:var(--kk-muted); }
+#iep-cable-crisis .kk-image-credits summary { padding:10px 0 2px; color:#bac6cc; cursor:pointer; font:700 11px/1.4 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.08em; }
+#iep-cable-crisis .kk-credit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 16px; padding:10px 0 2px; }
+#iep-cable-crisis .kk-credit-grid a { min-width:0; color:#9fb2bc; font-size:10px; line-height:1.45; text-decoration:underline; text-decoration-color:rgba(159,178,188,.35); text-underline-offset:2px; overflow-wrap:anywhere; }
+#iep-cable-crisis .kk-credit-grid a:hover { color:var(--kk-gold-bright); }
+#iep-cable-crisis .kk-share-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
+#iep-cable-crisis .kk-share-actions .kk-primary, #iep-cable-crisis .kk-share-actions .kk-secondary { flex:1 1 200px; }
+#iep-cable-crisis .kk-share-area > p { max-width:740px; color:#aebbc3; font-size:13px; }
+#iep-cable-crisis .kk-share-area .kk-share-row { margin-top:15px; }
+#iep-cable-crisis .kk-share-area .kk-primary { width:auto; }
+#iep-cable-crisis .kk-enter { animation:kk-enter .42s ease both; }
+@keyframes kk-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+#iep-cable-crisis .kk-shake { animation:kk-shake .5s ease; }
+@keyframes kk-shake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(5px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(3px);} }
+#iep-cable-crisis .kk-overline {
+display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:0 0 14px; color:var(--kk-gold);
+font:700 11px/1.4 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.17em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-overline::before { display:inline-block; width:24px; height:1px; background:var(--kk-gold); content:''; }
+#iep-cable-crisis .kk-board h2 {
+max-width:780px; margin:0 0 15px; color:#f6f7f7;
+font:700 clamp(28px,4.4vw,44px)/1.08 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:-.012em;
+}
+#iep-cable-crisis .kk-board p { max-width:720px; margin:0 0 17px; color:#c4cdd2; font-size:15px; line-height:1.7; }
+#iep-cable-crisis .kk-lead { color:#e6eaec !important; font-size:clamp(16px,2.2vw,19px) !important; line-height:1.65 !important; }
+#iep-cable-crisis .kk-meta-pills { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 26px; }
+#iep-cable-crisis .kk-pill {
+display:inline-flex; align-items:center; gap:7px; min-height:32px; padding:6px 11px;
+border:1px solid var(--kk-line); border-radius:4px; background:rgba(255,255,255,.025); color:#c8d1d6;
+font:600 11px/1.25 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.07em;
+}
+#iep-cable-crisis .kk-pill b { color:var(--kk-gold-bright); font-weight:700; }
+#iep-cable-crisis .kk-primary, #iep-cable-crisis .kk-secondary, #iep-cable-crisis .kk-choice, #iep-cable-crisis .kk-share-link {
+appearance:none; -webkit-appearance:none; border:0; border-radius:4px; cursor:pointer; text-decoration:none;
+transition:transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+#iep-cable-crisis .kk-primary {
+display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:54px; padding:14px 22px;
+border:1px solid #e6c88f; background:linear-gradient(135deg,#e6c88f,#bd965b); color:#10151a;
+font:800 13px/1.2 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.1em; text-transform:uppercase;
+box-shadow:0 8px 26px rgba(172,132,72,.16);
+}
+#iep-cable-crisis .kk-primary::after { content:'→'; font-size:20px; line-height:12px; }
+#iep-cable-crisis .kk-primary:hover { transform:translateY(-2px); background:#f0d8ad; box-shadow:0 12px 30px rgba(172,132,72,.25); }
+#iep-cable-crisis .kk-secondary {
+display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 16px;
+border:1px solid rgba(192,211,222,.23); background:rgba(255,255,255,.035); color:#d9e0e4;
+font:700 12px/1.2 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.07em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-secondary:hover, #iep-cable-crisis .kk-share-link:hover {
+border-color:var(--kk-gold); color:var(--kk-gold-bright); transform:translateY(-1px);
+}
+#iep-cable-crisis .kk-primary:focus-visible, #iep-cable-crisis .kk-secondary:focus-visible,
+#iep-cable-crisis .kk-choice:focus-visible, #iep-cable-crisis .kk-share-link:focus-visible {
+outline:3px solid var(--kk-gold-bright); outline-offset:3px;
+}
+#iep-cable-crisis .kk-act-number {
+display:inline-grid; width:62px; height:62px; place-items:center; margin:1px 0 21px;
+border:1px solid rgba(215,180,119,.58); border-radius:50%; color:var(--kk-gold-bright);
+font:500 25px/1 'Roboto Condensed','Arial Narrow',sans-serif;
+box-shadow:inset 0 0 24px rgba(215,180,119,.07), 0 0 26px rgba(215,180,119,.05);
+}
+#iep-cable-crisis .kk-act-rule { width:100%; max-width:150px; height:1px; margin:23px 0; background:linear-gradient(90deg,var(--kk-gold),transparent); }
+#iep-cable-crisis .kk-question-head {
+display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:13px;
+}
+#iep-cable-crisis .kk-question-count {
+display:inline-flex; align-items:center; gap:7px; color:var(--kk-gold-bright);
+font:700 11px/1.3 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.13em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-question-time {
+color:var(--kk-muted); font:600 11px/1.3 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.12em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-question-title {
+max-width:790px; margin:0 0 22px !important; font-size:clamp(25px,4.1vw,39px) !important;
+}
+#iep-cable-crisis .kk-choice-intro { margin:0 0 13px !important; color:var(--kk-muted) !important; font-size:13px !important; }
+#iep-cable-crisis .kk-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin-top:17px; }
+#iep-cable-crisis .kk-choice {
+position:relative; display:flex; align-items:flex-start; gap:13px; width:100%; min-width:0; min-height:94px;
+padding:17px 17px 17px 15px; border:1px solid rgba(185,204,215,.17);
+background:linear-gradient(145deg, rgba(24,37,49,.88), rgba(14,23,32,.94)); color:#e5eaed; text-align:left;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+#iep-cable-crisis .kk-choice:hover {
+transform:translateY(-2px); border-color:rgba(215,180,119,.7);
+background:linear-gradient(145deg, rgba(44,53,59,.95), rgba(20,30,39,.98));
+box-shadow:0 10px 24px rgba(0,0,0,.18), inset 3px 0 0 var(--kk-gold);
+}
+#iep-cable-crisis .kk-choice-no {
+display:inline-grid; width:27px; height:27px; flex:0 0 27px; place-items:center;
+border:1px solid rgba(215,180,119,.35); border-radius:50%; color:var(--kk-gold-bright);
+font:700 11px/1 'Roboto Condensed','Arial Narrow',sans-serif;
+}
+#iep-cable-crisis .kk-choice-text { display:block; min-width:0; padding-top:2px; font-size:14px; font-weight:500; line-height:1.55; }
+#iep-cable-crisis .kk-choice-impact {
+display:block; margin-top:5px; color:var(--kk-soft); font:600 10px/1.2 'Roboto Condensed','Arial Narrow',sans-serif;
+letter-spacing:.08em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-hint {
+display:flex; align-items:flex-start; gap:9px; margin-top:19px !important;
+color:var(--kk-soft) !important; font-size:11px !important; line-height:1.5 !important;
+}
+#iep-cable-crisis .kk-result-top {
+padding:20px; border:1px solid rgba(215,180,119,.3);
+background:radial-gradient(circle at 95% 0%, rgba(215,180,119,.14), transparent 42%),
+linear-gradient(135deg, rgba(25,37,47,.98), rgba(12,20,28,.98));
+}
+#iep-cable-crisis .kk-result-name {
+margin:0 0 9px !important; color:var(--kk-gold-bright) !important;
+font:800 clamp(36px,6vw,62px)/.98 'Roboto Condensed','Arial Narrow',sans-serif !important;
+letter-spacing:-.025em !important; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-result-desc { max-width:740px !important; margin-bottom:0 !important; color:#d7dfe3 !important; font-size:15px !important; }
+#iep-cable-crisis .kk-section-title {
+margin:29px 0 13px !important; color:#f1f3f4 !important;
+font:700 20px/1.2 'Roboto Condensed','Arial Narrow',sans-serif !important; letter-spacing:.015em !important;
+}
+#iep-cable-crisis .kk-score-list { display:grid; gap:12px; }
+#iep-cable-crisis .kk-score-row {
+display:grid; grid-template-columns:minmax(105px,140px) minmax(0,1fr) 42px; align-items:center; gap:12px;
+}
+#iep-cable-crisis .kk-score-name { color:#c8d1d6; font:700 12px/1.25 'Roboto Condensed','Arial Narrow',sans-serif; }
+#iep-cable-crisis .kk-score-track { height:7px; overflow:hidden; border-radius:10px; background:rgba(183,199,208,.13); }
+#iep-cable-crisis .kk-score-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#98794d,#e5c58b); }
+#iep-cable-crisis .kk-score-value {
+color:var(--kk-gold-bright); font:700 12px/1 'Roboto Condensed','Arial Narrow',sans-serif; text-align:right;
+}
+#iep-cable-crisis .kk-poster-wrap {
+display:grid; grid-template-columns:minmax(0,1fr) minmax(190px,270px); align-items:center; gap:22px;
+margin-top:28px; padding:18px; border:1px solid var(--kk-line); background:rgba(255,255,255,.025);
+}
+#iep-cable-crisis .kk-poster-copy p { margin-bottom:13px !important; }
+#iep-cable-crisis .kk-poster {
+display:block; width:100%; height:auto; aspect-ratio:4/5; border:1px solid rgba(255,255,255,.18);
+background:#101923; box-shadow:0 14px 32px rgba(0,0,0,.3);
+}
+#iep-cable-crisis .kk-poster-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+#iep-cable-crisis .kk-share-area { margin-top:28px; padding-top:22px; border-top:1px solid var(--kk-line); }
+#iep-cable-crisis .kk-share-title {
+margin:0 0 7px !important; color:#f1f3f4 !important;
+font:700 22px/1.2 'Roboto Condensed','Arial Narrow',sans-serif !important;
+}
+#iep-cable-crisis .kk-share-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+#iep-cable-crisis .kk-share-link {
+display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:10px 14px;
+border:1px solid rgba(192,211,222,.22); background:rgba(255,255,255,.035); color:#d8e0e4;
+font:700 11px/1.2 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.08em; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-details { margin-top:24px; border-top:1px solid var(--kk-line); border-bottom:1px solid var(--kk-line); }
+#iep-cable-crisis .kk-details summary {
+padding:15px 2px; color:#dce3e6; cursor:pointer;
+font:700 13px/1.4 'Roboto Condensed','Arial Narrow',sans-serif; letter-spacing:.06em;
+}
+#iep-cable-crisis .kk-details ol { display:grid; gap:12px; margin:0; padding:0 0 17px 22px; color:#bdc8ce; font-size:13px; line-height:1.55; }
+#iep-cable-crisis .kk-details li { padding-left:4px; }
+#iep-cable-crisis .kk-details li::marker { color:var(--kk-gold); font-weight:700; }
+#iep-cable-crisis .kk-restart { margin-top:22px; }
+#iep-cable-crisis .kk-continue-banner {
+margin-top:26px; padding:22px; border:1px solid rgba(56,182,255,.35);
+background:radial-gradient(circle at 8% 0%, rgba(56,182,255,.12), transparent 42%),
+linear-gradient(135deg, rgba(16,28,40,.98), rgba(10,18,28,.98));
+}
+#iep-cable-crisis .kk-continue-banner h3 {
+margin:0 0 8px !important; color:#9fdcff !important;
+font:800 24px/1.1 'Roboto Condensed','Arial Narrow',sans-serif !important; text-transform:uppercase;
+}
+#iep-cable-crisis .kk-continue-banner p { margin-bottom:16px !important; color:#c4d4dd !important; }
+#iep-cable-crisis .kk-footer {
+display:grid; grid-template-columns:1fr auto; align-items:start; gap:18px; padding:17px 24px 20px;
+border-top:1px solid var(--kk-line); background:rgba(5,9,14,.72);
+}
+#iep-cable-crisis .kk-disclaimer { max-width:760px; margin:0; color:#82909a; font-size:10px; line-height:1.6; }
+#iep-cable-crisis .kk-footer-brand {
+color:#aab5bc; font:700 10px/1.4 'Roboto Condensed','Arial Narrow',sans-serif;
+letter-spacing:.12em; text-align:right; white-space:nowrap;
+}
+#iep-cable-crisis .kk-toast {
+position:fixed; right:16px; bottom:16px; z-index:99999; max-width:min(360px, calc(100vw - 32px));
+padding:12px 16px; border:1px solid rgba(215,180,119,.5); border-radius:6px; background:#111b24; color:#f0e2c6;
+font-size:13px; line-height:1.4; box-shadow:0 12px 35px rgba(0,0,0,.35);
+opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+}
+#iep-cable-crisis .kk-toast.kk-show { opacity:1; transform:translateY(0); }
+@media (max-width:680px) {
+#iep-cable-crisis { width:100%; margin:12px auto; border-radius:13px; }
+#iep-cable-crisis .kk-topline { min-height:42px; padding:9px 14px; font-size:9px; }
+#iep-cable-crisis .kk-hero { min-height:235px; aspect-ratio:16/10; background-position:center center; }
+#iep-cable-crisis .kk-hero-content { padding:24px 18px 22px; }
+#iep-cable-crisis .kk-hero h1 { max-width:480px; font-size:clamp(39px,11vw,59px); }
+#iep-cable-crisis .kk-hero-sub { max-width:390px; margin-top:12px; font-size:13px; }
+#iep-cable-crisis .kk-hero-stamp { right:13px; bottom:13px; font-size:8px; }
+#iep-cable-crisis .kk-hero-stamp strong { font-size:10px; }
+#iep-cable-crisis .kk-dashboard { flex-direction:row; gap:12px; padding:12px 15px 10px; }
+#iep-cable-crisis .kk-radar { flex:0 0 64px; width:64px; height:64px; }
+#iep-cable-crisis .kk-radar-rings { inset:6px; background:repeating-radial-gradient(circle, rgba(46,230,168,.28) 0 1px, transparent 1px 13px); }
+#iep-cable-crisis .kk-meter { grid-template-columns:84px minmax(0,1fr) 38px; gap:8px; }
+#iep-cable-crisis .kk-meter-name { font-size:9px; letter-spacing:.08em; }
+#iep-cable-crisis .kk-progress-wrap { padding:11px 15px 10px; }
+#iep-cable-crisis .kk-progress-meta { font-size:9px; letter-spacing:.1em; }
+#iep-cable-crisis .kk-board { min-height:260px; padding:23px 17px 26px; }
+#iep-cable-crisis .kk-board::before { background-position:58% center; opacity:.72; }
+#iep-cable-crisis .kk-board h2 { font-size:clamp(27px,8vw,37px); }
+#iep-cable-crisis .kk-board p { font-size:14px; }
+#iep-cable-crisis .kk-choices { grid-template-columns:1fr; gap:9px; }
+#iep-cable-crisis .kk-choice { min-height:70px; padding:14px 13px; }
+#iep-cable-crisis .kk-choice-text { font-size:14px; }
+#iep-cable-crisis .kk-primary { width:100%; min-height:53px; }
+#iep-cable-crisis .kk-secondary { min-height:45px; }
+#iep-cable-crisis .kk-poster-wrap { grid-template-columns:1fr; gap:17px; padding:14px; }
+#iep-cable-crisis .kk-poster { width:min(100%,300px); margin:0 auto; }
+#iep-cable-crisis .kk-poster-copy { order:0; }
+#iep-cable-crisis .kk-poster { order:1; }
+#iep-cable-crisis .kk-poster-actions > * { flex:1 1 130px; }
+#iep-cable-crisis .kk-share-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+#iep-cable-crisis .kk-share-link { min-width:0; min-height:46px; padding:10px 8px; }
+#iep-cable-crisis .kk-share-actions { display:grid; grid-template-columns:1fr; }
+#iep-cable-crisis .kk-share-actions .kk-primary, #iep-cable-crisis .kk-share-actions .kk-secondary { width:100%; min-height:48px; }
+#iep-cable-crisis .kk-credit-grid { grid-template-columns:1fr; gap:8px; }
+#iep-cable-crisis .kk-image-credits summary { padding:12px 0 3px; }
+#iep-cable-crisis .kk-score-row { grid-template-columns:minmax(94px,112px) minmax(0,1fr) 38px; gap:8px; }
+#iep-cable-crisis .kk-footer { grid-template-columns:1fr; gap:8px; padding:15px 16px 18px; }
+#iep-cable-crisis .kk-footer-brand { text-align:left; }
+}
+@media (max-width:360px) {
+#iep-cable-crisis .kk-topnote { max-width:125px; line-height:1.25; }
+#iep-cable-crisis .kk-hero { min-height:220px; }
+#iep-cable-crisis .kk-hero h1 { font-size:38px; }
+#iep-cable-crisis .kk-hero-stamp { display:none; }
+#iep-cable-crisis .kk-score-row { grid-template-columns:91px minmax(0,1fr) 34px; }
+#iep-cable-crisis .kk-score-name, #iep-cable-crisis .kk-score-value { font-size:11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+#iep-cable-crisis *, #iep-cable-crisis *::before, #iep-cable-crisis *::after {
+scroll-behavior:auto !important; animation-duration:.01ms !important;
+animation-iteration-count:1 !important; transition-duration:.01ms !important;
+}
+}
+</style>
+<div class="kk-shell">
+<div class="kk-grain" aria-hidden="true"></div>
+<div class="kk-topline">
+<span class="kk-brand"><i class="kk-brand-mark" aria-hidden="true"></i><span data-brand>iEpikaira</span></span>
+<span class="kk-topnote">ΔΙΑΔΡΑΣΤΙΚΟ ΣΕΝΑΡΙΟ ΣΤΡΑΤΗΓΙΚΗΣ</span>
+</div>
+<section class="kk-hero" aria-label="Φωτορεαλιστικό κινηματογραφικό φόντο θάλασσας">
+<div class="kk-hero-content">
+<p class="kk-kicker"><span class="kk-live-dot" aria-hidden="true"></span><span data-kicker>ΥΠΟΘΕΤΙΚΟ ΣΕΝΑΡΙΟ · ΙΑΝΟΥΑΡΙΟΣ 2027</span></p>
+<h1 data-title>Κρίση στο καλώδιο</h1>
+<p class="kk-hero-sub" data-hero-sub>Δεκαεπτά αποφάσεις. Δύο μέρη. Μία νύχτα που θα κριθούν όλα. Η πρώτη κίνηση είναι δική σου.</p>
+</div>
+<div class="kk-hero-stamp" aria-hidden="true">
+<strong data-stamp>06:00 · ΗΜΕΡΑ 1</strong>
+</div>
+</section>
+<section class="kk-dashboard" aria-label="Πίνακας κατάστασης κρίσης">
+<div class="kk-radar" aria-hidden="true">
+<div class="kk-radar-rings"></div>
+<div class="kk-radar-sweep"></div>
+<div class="kk-radar-blip" style="top:30%;left:62%"></div>
+<div class="kk-radar-blip" style="top:58%;left:34%;animation-delay:.6s"></div>
+<div class="kk-radar-label">ΣΟΝΑΡ</div>
+</div>
+<div class="kk-meters">
+<div class="kk-meter">
+<span class="kk-meter-name">Τάση</span>
+<div class="kk-meter-track"><div class="kk-meter-fill kk-tension" data-meter-tension style="width:35%"></div></div>
+<span class="kk-meter-value" data-meter-tension-val>35%</span>
+</div>
+<div class="kk-meter">
+<span class="kk-meter-name">Διπλωματία</span>
+<div class="kk-meter-track"><div class="kk-meter-fill kk-diplo" data-meter-diplo style="width:50%"></div></div>
+<span class="kk-meter-value" data-meter-diplo-val>50</span>
+</div>
+<div class="kk-meter">
+<span class="kk-meter-name">Αποτροπή</span>
+<div class="kk-meter-track"><div class="kk-meter-fill kk-deter" data-meter-deter style="width:50%"></div></div>
+<span class="kk-meter-value" data-meter-deter-val>50</span>
+</div>
+<div class="kk-statusline">
+<span class="kk-status-dot" data-status-dot></span>
+<span data-status-label>ΕΠΑΓΡΥΠΝΗΣΗ</span>
+</div>
+</div>
+</section>
+<div class="kk-progress-wrap">
+<div class="kk-progress-track" role="progressbar" aria-label="Πρόοδος σεναρίου" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" data-progress>
+<div class="kk-progress-fill" data-progress-fill></div>
+</div>
+<div class="kk-progress-meta"><span data-progress-left>ΑΠΟΦΑΣΕΙΣ: 0 / 9</span><span data-progress-right>ΜΕΡΟΣ Α · Η ΚΡΙΣΗ ΑΡΧΙΖΕΙ</span></div>
+</div>
+<main class="kk-board" data-board aria-live="polite" aria-atomic="false"></main>
+<footer class="kk-footer">
+<p class="kk-disclaimer">Εικόνες: Wikimedia Commons.</p>
+<span class="kk-footer-brand" data-footer-brand>iEpikaira</span>
+</footer>
+</div>
+<div class="kk-toast" role="status" aria-live="polite" data-toast></div>
+<script>
+(function () {
+'use strict';
+var root = document.getElementById('iep-cable-crisis');
+if (!root || root.getAttribute('data-initialised') === 'true') return;
+root.setAttribute('data-initialised', 'true');
+
+var CONFIG = {
+brand: 'iEpikaira',
+title: 'Κρίση στο καλώδιο',
+dateLine: 'ΙΑΝΟΥΑΡΙΟΣ 2027',
+logEndpoint: '',
+photos: [
+'Royal Navy Frigate HMS Sutherland Conducts Night Firings with 4.5" Gun MOD 45153013.jpg',
+'US Navy 110227-N-2515C-315 The Canadian navy auxiliary oiler replenishment HMCS Protecteur (AOR 509) refuels the amphibious transport dock ship USS.jpg',
+'F-35 Heritage Flight Team performs in Bell Fort Worth Alliance AirShow.jpg'
+]
+};
+var PHOTO_URLS = CONFIG.photos.map(function (file) {
+return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=1600';
+});
+
+/* Ξεχωριστές αρχειακές εικόνες για καθεμία από τις 17 σκηνές. */
+var QUESTION_PHOTO_FILES = [
+  'CS Tyco Responder-27527.jpg',
+  'CERN control room computer monitors.jpg',
+  '24th MEU (SOC) Aircraft Arrive to the Republic of Cyprus (8630600).jpg',
+  'CC-22.jpg',
+  'Royal Navy Frigate HMS Sutherland Conducts Night Firings with 4.5" Gun MOD 45153013.jpg',
+  'EU Council Room.jpg',
+  'USS John Finn (DDG 113) launches a missile during U.S. Pacific Fleet’s Unmanned Systems Integrated Battle Problem.jpg',
+  'F-35 Heritage Flight Team performs in Bell Fort Worth Alliance AirShow.jpg',
+  'TURKISH MARITIME TASK GROUP TRJE15 9 (22492752936).jpg'
+];
+var SCENE_PHOTO_FILES = [
+  'Poseidon’s Rage surfaces at Souda Bay, Greece (6671355).jpg',
+  'Rack with varoius servers.jpg',
+  'Maastricht European Council, 09-10-12-1991 (P-002371-03-05).jpg',
+  'Dcentre racks.jpg',
+  'US Navy 110227-N-2515C-315 The Canadian navy auxiliary oiler replenishment HMCS Protecteur (AOR 509) refuels the amphibious transport dock ship USS.jpg',
+  'CC-22.jpg',
+  '2023-05-18 NORDKABEL - IMO 6930544 - Helgeland, Norway.jpg',
+  'White House Press Briefing (46629242574).jpg'
+];
+function commonsPhoto(file, width) {
+  return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + (width || 1400);
+}
+var QUESTION_PHOTOS = QUESTION_PHOTO_FILES.map(function (file) { return commonsPhoto(file, 1400); });
+var SCENE_PHOTOS = SCENE_PHOTO_FILES.map(function (file) { return commonsPhoto(file, 1400); });
+
+
+/* ΜΕΡΟΣ Α: οι 9 αρχικές αποφάσεις με διορθωμένα ελληνικά */
+var BASE_QUESTIONS = [
+['Τουρκική φρεγάτα καλεί το πλοίο πόντισης του καλωδίου να αποχωρήσει. Ποια είναι η πρώτη σου κίνηση;',
+'Στέλνω δύο φρεγάτες να το συνοδεύσουν.',
+'Επικοινωνώ με Λευκωσία και Παρίσι πριν κάνω οτιδήποτε.',
+'Σταματώ τις εργασίες για 48 ώρες «λόγω καιρού».',
+'Κάνω διάγγελμα: «Συνεχίζουμε, παρά τις αντιδράσεις».'],
+['Άγνωστη κυβερνοεπίθεση ρίχνει τα συστήματα του ΥΠΕΞ. Δεν ξέρεις ακόμα ποιος βρίσκεται πίσω από αυτήν.',
+'Αναθέτω την άμυνα των δικτύων στις Ένοπλες Δυνάμεις.',
+'Ζητώ κοινή διερεύνηση με την ΕΕ πριν κατονομάσω οποιονδήποτε.',
+'Δεν το ανακοινώνω, για να μην προκληθεί πανικός.',
+'Κατονομάζω την Τουρκία το ίδιο βράδυ.'],
+['Γίνεται viral βίντεο που δείχνει «πυρά» κατά του πλοίου. Είναι πλαστό, κατασκευασμένο με τεχνητή νοημοσύνη.',
+'Δημοσιοποιώ δικό μας επιχειρησιακό υλικό.',
+'Ζητώ ανεξάρτητη επαλήθευση και ενημερώνω τους συμμάχους.',
+'Δεν σχολιάζω. Θα ξεφουσκώσει από μόνο του.',
+'Κατηγορώ ανοιχτά την Άγκυρα για προπαγάνδα.'],
+['Η Ουάσιγκτον ζητά «αυτοσυγκράτηση και από τις δύο πλευρές».',
+'«Κατανοητό, αλλά τα πλοία μένουν στη θέση τους».',
+'Ζητώ γραπτή στήριξη για την ολοκλήρωση του καλωδίου, με αντάλλαγμα αυτοσυγκράτηση.',
+'Δέχομαι και παγώνω τις εργασίες.',
+'Θέτω υπό επανεξέταση τις αμερικανικές διευκολύνσεις.'],
+['Η Ουάσιγκτον ανακοινώνει παράδοση F-35 στην Τουρκία.',
+'Επιταχύνω τα δικά μας εξοπλιστικά προγράμματα.',
+'Ζητώ όρους χρήσης μέσω Κογκρέσου και ΕΕ.',
+'Εκφράζω «ανησυχία» και περιμένω τις εξελίξεις.',
+'Ανοίγω συζήτηση για προμήθειες εκτός Δύσης.'],
+['Η Λευκωσία σου ζητά να μην υποχωρήσεις. Το Ισραήλ δεν έχει τοποθετηθεί.',
+'Στέλνω ναυτική συνοδεία.',
+'Συγκαλώ το σχήμα «3+1» και ζητώ κοινή δήλωση.',
+'Προτείνω «τεχνική» παύση των ερευνών.',
+'Δηλώνω ότι επίθεση στο καλώδιο είναι επίθεση στην Ελλάδα.'],
+['Η Άγκυρα προτείνει συνομιλίες «για όλα τα ζητήματα».',
+'Συζητώ μόνο ΑΟΖ και υφαλοκρηπίδα, από θέση ισχύος.',
+'Αντιπροτείνω προσφυγή στη Χάγη.',
+'Δέχομαι να καθίσω στο τραπέζι. Ο διάλογος είναι προτιμότερος από ένα επεισόδιο.',
+'Ανακοινώνω επέκταση των χωρικών υδάτων στα 12 μίλια.'],
+['Το κόστος του καλωδίου αυξάνεται και η αντιπολίτευση ζητά να σταματήσει το έργο.',
+'Το ανακηρύσσω εθνική προτεραιότητα και εξασφαλίζω τη χρηματοδότησή του.',
+'Ψάχνω νέους εταίρους με συμφέροντα για την προστασία του.',
+'Το αναβάλλω για καλύτερη συγκυρία.',
+'Παραπέμπω το θέμα σε δημοψήφισμα.'],
+['Η τουρκική φρεγάτα κόβει την πορεία του ερευνητικού. Ο αρχηγός ΓΕΕΘΑ περιμένει εντολή.',
+'Κρατάμε θέση. Δεν πυροβολούμε, δεν φεύγουμε.',
+'Τηλεφωνώ στην Άγκυρα, με τους εταίρους ενήμερους.',
+'Αποσύρουμε το πλοίο πριν ξημερώσει.',
+'Διατάζω επέμβαση και αναχαίτιση.']
+];
+var QUESTIONS = [0, 3, 5, 1, 6, 7, 2, 4, 8].map(function (index) {
+return BASE_QUESTIONS[index];
+});
+
+/* Επιπτώσεις κάθε επιλογής: [Τάση, Διπλωματία, Αποτροπή] */
+var EFFECTS = [
+[[15,-5,15],[-5,15,5],[-10,5,-10],[10,-5,10]],
+[[5,0,10],[-5,15,0],[-5,-5,-5],[20,-10,10]],
+[[5,0,10],[-10,15,0],[5,0,-5],[15,-10,5]],
+[[5,-5,10],[0,15,5],[-15,10,-10],[10,-15,5]],
+[[5,0,15],[-5,15,0],[5,-5,-5],[10,-20,10]],
+[[10,0,15],[0,15,5],[-10,5,-10],[15,0,15]],
+[[0,5,10],[-10,20,0],[-10,10,-5],[25,-15,15]],
+[[5,0,10],[0,15,5],[-5,0,-10],[15,-10,-5]],
+[[10,0,15],[-15,20,0],[-20,5,-15],[25,-15,15]]
+];
+
+var PROFILES = [
+['Θεμιστοκλής', 'Χτίζεις αποτρεπτική ισχύ και τη δείχνεις. Ο κίνδυνός σου: να πιστέψεις ότι ο στόλος λύνει τα πάντα.'],
+['Περικλής', 'Υπομονή, συμμαχίες, κανόνες. Ο κίνδυνός σου: να περιμένεις συμμάχους που μπορεί να μην έρθουν ποτέ.'],
+['Νικίας', 'Αποφεύγεις το επεισόδιο. Ο κίνδυνός σου: ο άλλος να διαβάσει την αναβολή ως υποχώρηση.'],
+['Αλκιβιάδης', 'Τα παίζεις όλα για όλα. Ο κίνδυνός σου: να μείνεις μόνος όταν γυρίσουν τα ζάρια.']
+];
+var ACTS = ['Πράξη Α΄: Η θάλασσα', 'Πράξη Β΄: Οι σύμμαχοι', 'Πράξη Γ΄: Η νύχτα'];
+var TIMES = [
+'Ημέρα 1, 06:00', 'Ημέρα 1, 14:20', 'Ημέρα 1, 23:45',
+'Ημέρα 2, 09:00', 'Ημέρα 2, 17:30', 'Ημέρα 3, 08:15',
+'Ημέρα 3, 16:00', 'Ημέρα 4, 20:00', 'Ημέρα 5, 03:00'
+];
+
+/* ΜΕΡΟΣ Β: Η Νύχτα της Κρίσης — 8 σκηνές */
+var GAME_B = {
+kicker: 'ΜΕΡΟΣ Β · Η ΝΥΧΤΑ ΤΗΣ ΚΡΙΣΗΣ',
+intro: 'Οι πέντε ημέρες πέρασαν. Οι δείκτες σου μεταφέρονται. Τώρα όλα κρίνονται μέσα σε μία νύχτα.',
+scenes: [
+{ tag: '03:17 · ΚΕΝΤΡΟ ΕΠΙΧΕΙΡΗΣΕΩΝ',
+text: 'Το κινητό χτυπά μία φορά. Δεν είναι κλήση που μπορείς να αγνοήσεις. «Χάθηκε το σήμα του υποθαλάσσιου καλωδίου, νότια της Κρήτης. Δεν πρόκειται για βλάβη. Υπάρχει ένδειξη σαμποτάζ».',
+choices: [
+{t:'Ζητώ άμεση ενίσχυση της ναυτικής παρουσίας.', e:[15,0,10]},
+{t:'Ψυχραιμία. Πρώτα ταυτοποιούμε τι συνέβη.', e:[-5,10,0]},
+{t:'Έκτακτο ΚΥΣΕΑ πριν από οτιδήποτε.', e:[0,5,5]}
+]},
+{ tag: '05:40 · ΥΠΗΡΕΣΙΑ ΠΛΗΡΟΦΟΡΙΩΝ',
+text: 'Το σόναρ εντόπισε πλοίο χωρίς σημαία κοντά στο σημείο διέλευσης του καλωδίου. Τα στοιχεία δεν αρκούν για ασφαλή ταυτοποίηση. «Δεν μπορούμε ακόμη να αποδώσουμε ευθύνη», λέει ο αρχηγός. «Γνωρίζουμε, όμως, ποιοι έχουν το κίνητρο και τα μέσα». Τα μέσα ενημέρωσης δεν γνωρίζουν ακόμη τίποτε.',
+choices: [
+{t:'Δημόσια δήλωση: «Γνωρίζουμε ποιος ευθύνεται».', e:[20,0,10]},
+{t:'Ενημερώνω τους συμμάχους μέσω διπλωματικών διαύλων, χωρίς δημόσιες κατηγορίες.', e:[0,15,0]},
+{t:'Τεχνικό πόρισμα μόνο: «Αποκατάσταση ζημιάς».', e:[-5,5,0]}
+]},
+{ tag: '09:15 · ΓΡΑΜΜΗ ΜΕ ΣΥΜΜΑΧΟΥΣ',
+text: 'Ο Γενικός Γραμματέας του ΝΑΤΟ ζητά διευκρινίσεις. Στις Βρυξέλλες γίνεται λόγος για «υβριδική απειλή». Ο Λευκός Οίκος θέλει να γνωρίζει αν εξετάζεται «σκληρή απάντηση».',
+choices: [
+{t:'Ενεργοποίηση συλλογικής ρήτρας. Ισχυρό μήνυμα.', e:[10,0,15]},
+{t:'Κοινή τεχνική αποστολή και κυρώσεις.', e:[0,15,0]},
+{t:'Ενημερώνουμε, αλλά δεν ζητάμε τίποτα ακόμα.', e:[0,5,5]}
+]},
+{ tag: '13:30 · ΔΙΑΡΡΟΗ',
+text: 'Στο διαδίκτυο ξεσπά θύελλα αντιδράσεων. «ΣΑΜΠΟΤΑΖ» γράφει το πρωτοσέλιδο. Ο εκπρόσωπος Τύπου περιμένει οδηγίες. «Τι απαντάμε;» Η σιωπή μπορεί να εκληφθεί ως ενοχή.',
+choices: [
+{t:'Πλήρης διαφάνεια: δείχνουμε τα στοιχεία δημόσια.', e:[5,10,0]},
+{t:'«Διερευνούμε. Δεν σχολιάζουμε εικασίες».', e:[-5,5,0]},
+{t:'Σκληρή γλώσσα: «Θα πληρώσουν ακριβά».', e:[15,-5,15]}
+]},
+{ tag: '18:05 · ΝΑΥΣΤΑΘΜΟΣ',
+text: 'Το ΓΕΝ εισηγείται τη διατήρηση ναυτικής παρουσίας με εναέρια επιτήρηση όλο το εικοσιτετράωρο. Το κόστος είναι υψηλό. «Αν προχωρήσουμε», λέει ο αρχηγός, «θα πρέπει να είμαστε έτοιμοι για την αντίδραση της άλλης πλευράς».',
+choices: [
+{t:'Ναι. Μόνιμη ναυτική παρουσία στο σημείο.', e:[15,0,15]},
+{t:'Συνοδεία μόνο στο πλοίο επισκευής. Χαμηλό προφίλ.', e:[0,10,5]},
+{t:'Καμία στρατιωτική κίνηση. Ασφάλεια μέσω αορατότητας.', e:[-10,10,0]}
+]},
+{ tag: '22:40 · ΜΥΣΤΙΚΟ ΚΑΝΑΛΙ',
+text: 'Φτάνει μήνυμα μέσω τρίτου. Η άλλη πλευρά ζητά ανεπίσημη επικοινωνία, τώρα. Θέλουν να δουν αν θα δεχθείς να καθίσεις στο τραπέζι και με ποιους όρους.',
+choices: [
+{t:'Δέχεσαι μυστική επαφή. Ακούς πριν μιλήσεις.', e:[0,15,0]},
+{t:'Αρνούμαι. Δεν διαπραγματεύομαι υπό πίεση.', e:[10,0,10]},
+{t:'Όρος: πρώτα αποκατάσταση, μετά κουβέντα.', e:[0,10,5]}
+]},
+{ tag: '02:55 · ΔΕΥΤΕΡΟ ΣΗΜΕΙΟ',
+text: 'Δεύτερο καλώδιο παρουσιάζει ασυνήθιστη δραστηριότητα. Αν πρόκειται για επίθεση, οι συνέπειες θα είναι σημαντικές για την ασφάλεια της χώρας.',
+choices: [
+{t:'Άμεση προστασία και των δύο σημείων με ό,τι έχουμε.', e:[10,0,15]},
+{t:'Ζητάμε δημόσια «ανθρωπιστικό διάδρομο» αποκατάστασης.', e:[0,15,0]},
+{t:'Δεν προχωρώ σε δημόσια αντίδραση ώσπου να επιβεβαιωθούν τα στοιχεία.', e:[15,0,10]}
+]},
+{ tag: '06:00 · Η ΩΡΑ ΤΗΣ ΑΠΟΦΑΣΗΣ',
+text: 'Ξημερώνει. Το Υπουργείο είναι γεμάτο και κανείς δεν κάθεται. Στο τραπέζι βρίσκονται τρεις προτάσεις. Όλοι περιμένουν την απόφασή σου.',
+choices: [
+{t:'Υπογράφω δήλωση αποκλιμάκωσης.', e:[-20,20,0]},
+{t:'Στοχευμένη αποτροπή: κυρώσεις, παρουσία, ψυχραιμία.', e:[0,5,15]},
+{t:'Σκληρή απάντηση. Τώρα. Πλήρες κόστος.', e:[25,-10,20]}
+]}
+]
+};
+
+var ENDINGS = {
+diplomat: { title:'Ο ΔΙΠΛΩΜΑΤΗΣ', desc:'Υπέγραψες τη δήλωση, κράτησες ανοιχτούς τους διαύλους επικοινωνίας και άφησες τις δημόσιες θέσεις των άλλων να κριθούν από τα ίδια τα γεγονότα. Δεν θα γίνεις ήρωας των πρωτοσέλιδων, αλλά οι κρίσιμες υποδομές θα αποκατασταθούν.' },
+deescalation: { title:'Η ΑΠΟΚΛΙΜΑΚΩΣΗ', desc:'Δεν κέρδισες το κοινό, αλλά κέρδισες χρόνο. Το καλώδιο αποκαταστάθηκε, η ένταση υποχώρησε και η κρίση έμεινε υπόθεση μίας ημέρας.' },
+pragmatist: { title:'Ο ΠΡΑΓΜΑΤΙΣΤΗΣ', desc:'Ισορρόπησες ανάμεσα στην ισχύ και τη διπλωματία, χωρίς να δεσμευτείς σε μία μόνο επιλογή. Η κρίση πάγωσε, αλλά δεν επιλύθηκε. Το ίδιο δίλημμα μπορεί να επιστρέψει.' },
+hardliner: { title:'Ο ΣΚΛΗΡΟΣ', desc:'Έδειξες αποφασιστικότητα και η αποτροπή λειτούργησε. Το Αιγαίο, όμως, μπήκε σε παρατεταμένη περίοδο έντασης. Κέρδισες χώρο για ελιγμούς, αλλά έχασες την ηρεμία.' },
+escalation: { title:'Η ΚΛΙΜΑΚΩΣΗ', desc:'Κάθε κρίση έχει ένα σημείο χωρίς επιστροφή. Το ξεπέρασες μέσα από μια σειρά αποφάσεων. Η ζημιά στο καλώδιο αποδείχθηκε το μικρότερο από όσα χάθηκαν εκείνη τη νύχτα.' },
+downfall: { title:'Η ΠΤΩΣΗ', desc:'Χωρίς διπλωματία, σαφή δημόσια γραμμή και συμμάχους, η κρίση σε ξεπέρασε. Η κυβέρνηση έχασε τη στήριξη πριν αποκατασταθεί η κατάσταση.' }
+};
+
+var board = root.querySelector('[data-board]');
+var hero = root.querySelector('.kk-hero');
+var heroKicker = root.querySelector('[data-kicker]');
+var heroSub = root.querySelector('[data-hero-sub]');
+var heroStamp = root.querySelector('[data-stamp]');
+var progress = root.querySelector('[data-progress]');
+var progressFill = root.querySelector('[data-progress-fill]');
+var progressLeft = root.querySelector('[data-progress-left]');
+var progressRight = root.querySelector('[data-progress-right]');
+var toast = root.querySelector('[data-toast]');
+var meterTension = root.querySelector('[data-meter-tension]');
+var meterTensionVal = root.querySelector('[data-meter-tension-val]');
+var meterDiplo = root.querySelector('[data-meter-diplo]');
+var meterDiploVal = root.querySelector('[data-meter-diplo-val]');
+var meterDeter = root.querySelector('[data-meter-deter]');
+var meterDeterVal = root.querySelector('[data-meter-deter-val]');
+var statusDot = root.querySelector('[data-status-dot]');
+var statusLabel = root.querySelector('[data-status-label]');
+
+var STATE = {
+tension: 35, diplomacy: 50, deterrence: 50,
+answers: [], flags: {}, phase: 'A', sceneB: 0, lastProfile: 0
+};
+var choiceOrders = QUESTIONS.map(function () {
+var order = [0, 1, 2, 3];
+for (var i = order.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+}
+return order;
+});
+var toastTimer = null;
+
+root.querySelector('[data-brand]').textContent = CONFIG.brand;
+root.querySelector('[data-title]').textContent = CONFIG.title;
+root.querySelector('[data-footer-brand]').textContent = CONFIG.brand + ' · Interactive';
+heroKicker.textContent = 'ΣΕΝΑΡΙΟ ΚΡΙΣΗΣ · ' + CONFIG.dateLine;
+
+function clamp(v) { return Math.max(0, Math.min(100, v)); }
+
+function make(tag, className, text, parent) {
+var node = document.createElement(tag);
+if (className) node.className = className;
+if (text !== undefined && text !== null) node.textContent = text;
+(parent || board).appendChild(node);
+return node;
+}
+function makeButton(text, className, action, parent) {
+var button = make('button', className, text, parent);
+button.type = 'button';
+button.addEventListener('click', action);
+return button;
+}
+function vibrate(p) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+function toastMessage(msg) {
+toast.innerHTML = msg;
+toast.classList.add('kk-show');
+if (toastTimer) window.clearTimeout(toastTimer);
+toastTimer = window.setTimeout(function () { toast.classList.remove('kk-show'); }, 2200);
+}
+
+function updateDashboard() {
+meterTension.style.width = STATE.tension + '%';
+meterTensionVal.textContent = STATE.tension + '%';
+meterDiplo.style.width = STATE.diplomacy + '%';
+meterDiploVal.textContent = String(STATE.diplomacy);
+meterDeter.style.width = STATE.deterrence + '%';
+meterDeterVal.textContent = String(STATE.deterrence);
+var label = 'ΕΠΑΓΡΥΠΝΗΣΗ'; var color = 'var(--kk-info)';
+if (STATE.tension <= 25) { label = 'ΚΑΘΗΜΕΡΙΝΟΤΗΤΑ'; color = 'var(--kk-ok)'; }
+else if (STATE.tension <= 50) { label = 'ΕΠΑΓΡΥΠΝΗΣΗ'; color = 'var(--kk-info)'; }
+else if (STATE.tension <= 75) { label = 'ΣΥΝΑΓΕΡΜΟΣ'; color = 'var(--kk-warn)'; }
+else { label = 'ΚΡΙΣΗ'; color = 'var(--kk-danger)'; }
+statusLabel.textContent = label;
+statusDot.style.background = color;
+statusDot.style.boxShadow = '0 0 10px ' + color;
+root.style.setProperty('--kk-radar-color', color);
+root.style.setProperty('--kk-sweep-speed', (3.6 - STATE.tension * 0.028) + 's');
+}
+
+function setBoardBackground(url) {
+  if (url) {
+    board.style.setProperty('--kk-board-image', 'url("' + url.replace(/"/g, '%22') + '")');
+    board.classList.add('kk-has-photo');
+  } else {
+    board.style.removeProperty('--kk-board-image');
+    board.classList.remove('kk-has-photo');
+  }
+}
+
+function applyEffects(e) {
+if (!e) return;
+STATE.tension = clamp(STATE.tension + e[0]);
+STATE.diplomacy = clamp(STATE.diplomacy + e[1]);
+STATE.deterrence = clamp(STATE.deterrence + e[2]);
+updateDashboard();
+var parts = [];
+if (e[0]) parts.push((e[0] > 0 ? '+' : '') + e[0] + '% Τάση');
+if (e[1]) parts.push((e[1] > 0 ? '+' : '') + e[1] + ' Διπλωματία');
+if (e[2]) parts.push((e[2] > 0 ? '+' : '') + e[2] + ' Αποτροπή');
+if (parts.length) toastMessage(parts.join(' · '));
+if (e[0] >= 15) {
+board.classList.remove('kk-shake'); void board.offsetWidth; board.classList.add('kk-shake');
+vibrate([30, 40, 60]);
+} else { vibrate(15); }
+}
+
+function setHero(screen) {
+var idx = Math.min(2, Math.floor(STATE.answers.length / 3));
+if (STATE.phase === 'B') idx = 2;
+if (screen === 'intro') idx = 0;
+if (screen === 'resultA' || screen === 'resultB') idx = 2;
+hero.style.backgroundImage = 'linear-gradient(135deg, rgba(16,31,43,.2), rgba(4,9,14,.3)), url("' + PHOTO_URLS[idx] + '")';
+if (screen === 'intro') {
+heroStamp.textContent = '06:00 · ΗΜΕΡΑ 1';
+heroSub.textContent = 'Δεκαεπτά αποφάσεις. Δύο φάσεις. Μία κρίση. Η πρώτη κίνηση είναι δική σου.';
+heroKicker.textContent = 'ΥΠΟΘΕΤΙΚΟ ΣΕΝΑΡΙΟ · ' + CONFIG.dateLine;
+} else if (screen === 'resultA') {
+heroStamp.textContent = 'ΗΜΕΡΑ 5 · ΤΕΛΟΣ ΜΕΡΟΥΣ Α';
+heroSub.textContent = 'Οι εννέα επιλογές σου σχημάτισαν ένα πολιτικό προφίλ. Η κρίση όμως δεν τελείωσε.';
+heroKicker.textContent = 'ΑΠΟΤΕΛΕΣΜΑ ΜΕΡΟΥΣ Α';
+} else if (screen === 'resultB') {
+heroStamp.textContent = 'ΤΟ ΞΗΜΕΡΩΜΑ';
+heroSub.textContent = 'Δεκαεπτά αποφάσεις. Ένα τέλος. Μόνο ένα από τα έξι είναι αυτό που σου ταιριάζει.';
+heroKicker.textContent = 'ΤΕΛΙΚΟ ΑΠΟΤΕΛΕΣΜΑ';
+} else if (STATE.phase === 'B') {
+heroStamp.textContent = GAME_B.scenes[Math.min(STATE.sceneB, 7)].tag.split(' · ')[0];
+heroSub.textContent = GAME_B.kicker;
+heroKicker.textContent = 'ΥΠΟΘΕΤΙΚΟ ΣΕΝΑΡΙΟ · Η ΝΥΧΤΑ';
+} else {
+heroStamp.textContent = TIMES[Math.min(STATE.answers.length, 8)].replace('Ημέρα', 'ΗΜΕΡΑ').replace(',', ' ·');
+heroSub.textContent = ACTS[Math.min(2, Math.floor(STATE.answers.length / 3))].toUpperCase();
+heroKicker.textContent = 'ΥΠΟΘΕΤΙΚΟ ΣΕΝΑΡΙΟ · ' + CONFIG.dateLine;
+}
+}
+
+function totalDecisions() { return STATE.answers.length + ((STATE.phase === 'B' || STATE.phase === 'resultB') ? STATE.sceneB : 0); }
+
+function setProgress() {
+var count = totalDecisions();
+var pct = Math.round(count / 17 * 100);
+progressFill.style.width = pct + '%';
+progress.setAttribute('aria-valuenow', String(count));
+progress.setAttribute('aria-valuemax', '17');
+if (STATE.phase === 'A' || STATE.phase === 'resultA') {
+progressLeft.textContent = 'ΑΠΟΦΑΣΕΙΣ: ' + STATE.answers.length + ' / 9';
+if (STATE.phase === 'resultA' || STATE.answers.length === 9) progressRight.textContent = 'ΜΕΡΟΣ Α · ΟΛΟΚΛΗΡΩΘΗΚΕ';
+else if (STATE.answers.length === 0) progressRight.textContent = 'ΜΕΡΟΣ Α · Η ΚΡΙΣΗ ΑΡΧΙΖΕΙ';
+else progressRight.textContent = 'ΠΡΑΞΗ ' + (Math.floor(STATE.answers.length / 3) + 1) + ' ΑΠΟ 3';
+} else {
+progressLeft.textContent = 'ΑΠΟΦΑΣΕΙΣ: ' + count + ' / 17';
+progressRight.textContent = STATE.phase === 'resultB' ? 'ΜΕΡΟΣ Β · ΟΛΟΚΛΗΡΩΘΗΚΕ' : 'ΜΕΡΟΣ Β · ΣΚΗΝΗ ' + (STATE.sceneB + 1) + ' ΑΠΟ 8';
+}
+}
+
+function clearBoard() {
+board.replaceChildren();
+board.classList.remove('kk-enter'); void board.offsetWidth; board.classList.add('kk-enter');
+}
+function focusHeading() {
+var heading = board.querySelector('h2, h3, button');
+if (heading) {
+if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+}
+}
+
+/* ΜΕΡΟΣ Α */
+function renderIntro() {
+STATE.phase = 'A';
+setBoardBackground(null);
+setHero('intro'); setProgress(); updateDashboard(); clearBoard();
+make('div', 'kk-overline', 'ΠΡΟΣΟΜΟΙΩΣΗ ΣΤΡΑΤΗΓΙΚΗΣ');
+make('h2', '', 'Το τηλέφωνο χτυπά στις 06:00.');
+make('p', 'kk-lead', 'Μια κρίση ξεσπά για το υποθαλάσσιο καλώδιο. Είσαι ο πρωθυπουργός. Κάθε επιλογή αλλάζει την Τάση, τη Διπλωματία και την Αποτροπή — και καθορίζει αν η χώρα θα οδηγηθεί σε αποκλιμάκωση ή σε σύγκρουση.');
+make('p', '', 'Θα κληθείς να σταθμίσεις τη δύναμη, τις συμμαχίες και τον κίνδυνο ενός επεισοδίου. Στο τέλος του Μέρους Α θα δεις το πολιτικό σου προφίλ. Αν αντέξεις, το Μέρος Β σε περιμένει: η νύχτα που το καλώδιο θα χτυπηθεί.');
+var pills = make('div', 'kk-meta-pills');
+[['9', 'ΑΠΟΦΑΣΕΙΣ Α'], ['8', 'ΣΚΗΝΕΣ Β'], ['3', 'ΔΕΙΚΤΕΣ'], ['6', 'ΚΑΤΑΛΗΞΕΙΣ']].forEach(function (item) {
+var pill = make('span', 'kk-pill', '', pills);
+make('b', '', item[0], pill);
+make('span', '', item[1], pill);
+});
+makeButton('Σήκωσε το τηλέφωνο', 'kk-primary', function () { renderAct(); });
+make('p', 'kk-hint', 'Οι επιλογές είναι υποθετικές.');
+focusHeading();
+}
+
+function renderAct() {
+setBoardBackground(null);
+setHero('act'); setProgress(); clearBoard();
+var actIndex = Math.min(2, Math.floor(STATE.answers.length / 3));
+var startNumber = actIndex * 3 + 1;
+make('div', 'kk-overline', 'ΠΡΑΞΗ ' + ['Α΄', 'Β΄', 'Γ΄'][actIndex] + ' · ' + (actIndex + 1) + ' / 3');
+make('div', 'kk-act-number', '0' + (actIndex + 1));
+make('h2', '', ACTS[actIndex]);
+make('div', 'kk-act-rule');
+make('p', 'kk-lead', 'Οι επόμενες τρεις αποφάσεις θα καθορίσουν την πορεία της κρίσης.');
+make('p', '', '[Απόφαση ' + String(startNumber).padStart(2, '0') + ' από ' + String(startNumber + 2).padStart(2, '0') + ']');
+makeButton('Συνέχεια', 'kk-primary', function () { renderQuestion(); });
+focusHeading();
+}
+
+function renderQuestion() {
+if (STATE.answers.length >= QUESTIONS.length) { renderResultA(); return; }
+setHero('question'); setProgress(); clearBoard();
+var index = STATE.answers.length;
+setBoardBackground(QUESTION_PHOTOS[index]);
+var question = QUESTIONS[index];
+var effects = EFFECTS[index];
+var head = make('div', 'kk-question-head');
+make('span', 'kk-question-count', 'ΑΠΟΦΑΣΗ ' + String(index + 1).padStart(2, '0') + ' / 09', head);
+make('span', 'kk-question-time', TIMES[index], head);
+make('h2', 'kk-question-title', question[0]);
+make('p', 'kk-choice-intro', 'Ποια θα είναι η εντολή σου; Κάθε κίνηση έχει κόστος και όφελος.');
+var choices = make('div', 'kk-choices');
+choiceOrders[index].forEach(function (choiceIndex, position) {
+var e = effects[choiceIndex];
+var impact = [];
+if (e[0]) impact.push('Τάση ' + (e[0] > 0 ? '+' : '') + e[0]);
+if (e[1]) impact.push('Διπλωματία ' + (e[1] > 0 ? '+' : '') + e[1]);
+if (e[2]) impact.push('Αποτροπή ' + (e[2] > 0 ? '+' : '') + e[2]);
+var button = makeButton('', 'kk-choice', function () {
+STATE.answers.push(choiceIndex);
+applyEffects(e);
+setProgress();
+if (STATE.answers.length === 9) renderResultA();
+else if (STATE.answers.length % 3 === 0) renderAct();
+else renderQuestion();
+}, choices);
+make('span', 'kk-choice-no', String(position + 1).padStart(2, '0'), button);
+var txtWrap = document.createElement('span');
+txtWrap.style.cssText = 'display:block;min-width:0;flex:1';
+var txt = document.createElement('span');
+txt.className = 'kk-choice-text';
+txt.textContent = question[choiceIndex + 1];
+txtWrap.appendChild(txt);
+var imp = document.createElement('span');
+imp.className = 'kk-choice-impact';
+imp.textContent = impact.join(' · ');
+txtWrap.appendChild(imp);
+button.appendChild(txtWrap);
+button.setAttribute('aria-label', 'Επιλογή ' + (position + 1) + ': ' + question[choiceIndex + 1]);
+});
+make('p', 'kk-hint', 'Οι δείκτες καθορίζουν αν θα οδηγηθείς σε αποκλιμάκωση ή σε σύγκρουση.');
+focusHeading();
+}
+
+function getProfile() {
+var counts = [0, 0, 0, 0];
+STATE.answers.forEach(function (a) { counts[a] += 1; });
+var max = Math.max.apply(null, counts);
+var winner = STATE.answers.slice().reverse().find(function (a) { return counts[a] === max; });
+STATE.lastProfile = winner;
+return { counts: counts, winner: winner };
+}
+
+function renderResultA() {
+STATE.phase = 'resultA';
+setBoardBackground(null);
+setHero('resultA'); setProgress(); clearBoard();
+var res = getProfile();
+var profile = PROFILES[res.winner];
+make('div', 'kk-overline', 'ΤΟ ΑΠΟΤΕΛΕΣΜΑ ΤΩΝ ΕΝΝΕΑ ΑΠΟΦΑΣΕΩΝ');
+var top = make('section', 'kk-result-top');
+make('p', '', 'ΤΟ ΠΟΛΙΤΙΚΟ ΣΟΥ ΠΡΟΦΙΛ', top).style.cssText = 'margin-bottom:8px;color:#c5a36d;font:700 11px/1.3 "Roboto Condensed",Arial,sans-serif;letter-spacing:.16em';
+make('h2', 'kk-result-name', profile[0], top);
+make('p', 'kk-result-desc', profile[1], top);
+make('h3', 'kk-section-title', 'Το μείγμα των επιλογών σου');
+var scoreList = make('div', 'kk-score-list');
+res.counts.forEach(function (count, i) {
+var row = make('div', 'kk-score-row', '', scoreList);
+make('span', 'kk-score-name', PROFILES[i][0], row);
+var track = make('div', 'kk-score-track', '', row);
+var fill = make('div', 'kk-score-fill', '', track);
+fill.style.width = (count / QUESTIONS.length * 100) + '%';
+make('span', 'kk-score-value', Math.round(count / QUESTIONS.length * 100) + '%', row);
+});
+var banner = make('section', 'kk-continue-banner');
+make('h3', '', 'ΜΕΡΟΣ Β: Η ΝΥΧΤΑ ΤΗΣ ΚΡΙΣΗΣ', banner);
+make('p', '', 'Οι πέντε ημέρες πέρασαν, αλλά η κρίση δεν τελείωσε. Το καλώδιο δέχεται νέο πλήγμα. Οι δείκτες σου μεταφέρονται. Οκτώ ακόμα αποφάσεις. Έξι πιθανές καταλήξεις. Θα αντέξεις ως το τέλος;');
+makeButton('Συνέχισε στο Μέρος Β', 'kk-primary', function () { startGameB(); }, banner);
+makeButton('Παίξε ξανά το Μέρος Α', 'kk-secondary', function () { resetAll(); renderIntro(); }, banner);
+var details = make('details', 'kk-details');
+make('summary', '', 'Δες τις εννέα επιλογές σου', details);
+var list = make('ol', '', '', details);
+STATE.answers.forEach(function (answer, i) {
+make('li', '', QUESTIONS[i][answer + 1], list);
+});
+focusHeading();
+}
+
+/* ΜΕΡΟΣ Β */
+function startGameB() {
+STATE.phase = 'B';
+STATE.sceneB = 0;
+renderGameBScene();
+}
+
+function renderGameBScene() {
+if (STATE.sceneB >= GAME_B.scenes.length) { renderFinalResult(); return; }
+setHero('act'); setProgress(); clearBoard();
+setBoardBackground(SCENE_PHOTOS[STATE.sceneB]);
+var scene = GAME_B.scenes[STATE.sceneB];
+make('div', 'kk-overline', GAME_B.kicker);
+make('div', 'kk-question-head');
+make('h2', 'kk-question-title', scene.tag);
+make('p', 'kk-lead', scene.text);
+var choices = make('div', 'kk-choices');
+scene.choices.forEach(function (choice, i) {
+var e = choice.e;
+var impact = [];
+if (e[0]) impact.push('Τάση ' + (e[0] > 0 ? '+' : '') + e[0]);
+if (e[1]) impact.push('Διπλωματία ' + (e[1] > 0 ? '+' : '') + e[1]);
+if (e[2]) impact.push('Αποτροπή ' + (e[2] > 0 ? '+' : '') + e[2]);
+var button = makeButton('', 'kk-choice', function () {
+STATE.sceneB += 1;
+applyEffects(e);
+setProgress();
+renderGameBScene();
+}, choices);
+make('span', 'kk-choice-no', String(i + 1).padStart(2, '0'), button);
+var txtWrap = document.createElement('span');
+txtWrap.style.cssText = 'display:block;min-width:0;flex:1';
+var txt = document.createElement('span');
+txt.className = 'kk-choice-text';
+txt.textContent = choice.t;
+txtWrap.appendChild(txt);
+var imp = document.createElement('span');
+imp.className = 'kk-choice-impact';
+imp.textContent = impact.join(' · ');
+txtWrap.appendChild(imp);
+button.appendChild(txtWrap);
+});
+make('p', 'kk-hint', 'Οι δείκτες σου καθορίζουν την τελική κατάληξη. Υπάρχουν έξι διαφορετικά τέλη.');
+focusHeading();
+}
+
+function computeEnding() {
+if (STATE.tension >= 85) return 'escalation';
+if (STATE.diplomacy >= 65 && STATE.tension <= 40) return 'diplomat';
+if (STATE.diplomacy >= 55 && STATE.tension <= 50) return 'deescalation';
+if (STATE.deterrence >= 65 && STATE.tension >= 55) return 'hardliner';
+if (STATE.diplomacy < 35 && STATE.tension >= 60) return 'downfall';
+return 'pragmatist';
+}
+
+function renderFinalResult() {
+STATE.phase = 'resultB';
+setBoardBackground(null);
+setHero('resultB'); setProgress(); clearBoard();
+var key = computeEnding();
+var ending = ENDINGS[key];
+STATE.finalEnding = key;
+STATE.finalScore = Math.round(clamp(STATE.diplomacy * 0.45 + STATE.deterrence * 0.20 + (100 - STATE.tension) * 0.35));
+STATE.endingsFound = recordDiscoveredEnding(key);
+make('div', 'kk-overline', 'ΤΟ ΤΕΛΙΚΟ ΑΠΟΤΕΛΕΣΜΑ · ΜΕΡΗ Α + Β');
+var top = make('section', 'kk-result-top');
+make('p', '', 'Η ΚΑΤΑΛΗΞΗ ΤΗΣ ΚΡΙΣΗΣ', top).style.cssText = 'margin-bottom:8px;color:#c5a36d;font:700 11px/1.3 "Roboto Condensed",Arial,sans-serif;letter-spacing:.16em';
+make('h2', 'kk-result-name', ending.title, top);
+make('p', 'kk-result-desc', ending.desc, top);
+make('h3', 'kk-section-title', 'Οι τελικοί δείκτες');
+var stats = make('div', 'kk-score-list');
+[['Τάση', STATE.tension, 'kk-tension'], ['Διπλωματία', STATE.diplomacy, 'kk-diplo'], ['Αποτροπή', STATE.deterrence, 'kk-deter']].forEach(function (item) {
+var row = make('div', 'kk-score-row', '', stats);
+make('span', 'kk-score-name', item[0], row);
+var track = make('div', 'kk-score-track', '', row);
+var fill = make('div', 'kk-meter-fill ' + item[2], '', track);
+fill.style.width = item[1] + '%';
+make('span', 'kk-score-value', item[1] + '%', row);
+});
+make('h3', 'kk-section-title', 'Το προφίλ σου από το Μέρος Α');
+make('p', '', PROFILES[STATE.lastProfile][0] + ' — ' + PROFILES[STATE.lastProfile][1]);
+make('p', 'kk-hint', 'Έχεις ανακαλύψει ' + (STATE.endingsFound || 1) + ' από τις 6 πιθανές καταλήξεις. Κάθε νέα αποστολή μπορεί να αποκαλύψει διαφορετική έκβαση.');
+var shareArea = make('section', 'kk-share-area');
+make('h3', 'kk-share-title', 'Μοιράσου την έκβασή σου', shareArea);
+make('p', '', 'Δημιούργησε την προσωπική σου κάρτα αποτελέσματος ή μοιράσου την αποστολή. Κάλεσε φίλους να παίξουν και να συγκρίνετε τις καταλήξεις σας.', shareArea);
+var shareActions = make('div', 'kk-share-actions', '', shareArea);
+makeButton('Κοινοποίηση αποτελέσματος', 'kk-primary', shareResult, shareActions);
+makeButton('Λήψη κάρτας αποτελέσματος · PNG', 'kk-secondary', downloadResultCard, shareActions);
+makeButton('Κοινοποίηση κάρτας εικόνας', 'kk-secondary', shareResultCard, shareActions);
+var socialLinks = make('div', 'kk-share-row', '', shareArea);
+appendSocialLinks(socialLinks);
+makeButton('Παίξε ξανά από την αρχή', 'kk-secondary kk-restart', function () { resetAll(); renderIntro(); });
+makeButton('Επανάλαβε μόνο το Μέρος Β', 'kk-secondary', function () { replayPartB(); });
+focusHeading();
+}
+
+function resultShareText() {
+  var key = STATE.finalEnding || computeEnding();
+  var ending = ENDINGS[key];
+  var profile = PROFILES[STATE.lastProfile] || PROFILES[0];
+  var score = typeof STATE.finalScore === 'number' ? STATE.finalScore : Math.round(clamp(STATE.diplomacy * 0.45 + STATE.deterrence * 0.20 + (100 - STATE.tension) * 0.35));
+  return CONFIG.title + ' — ' + profile[0] + ' · ' + ending.title + ' · Δείκτης διαχείρισης ' + score + '/100. Εσύ πώς θα διαχειριζόσουν την κρίση; ' + window.location.href.split('#')[0];
+}
+
+function shareResult() {
+  var text = resultShareText();
+  var url = window.location.href.split('#')[0];
+  if (navigator.share) {
+    navigator.share({ title: CONFIG.title, text: text, url: url }).catch(function (err) {
+      if (!err || err.name !== 'AbortError') toastMessage('Η κοινοποίηση δεν ολοκληρώθηκε.');
+    });
+  } else if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function () {
+      toastMessage('Το αποτέλεσμα αντιγράφηκε. Μπορείς να το μοιραστείς.');
+    }).catch(function () { fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  var words = String(text || '').split(/\s+/);
+  var line = '';
+  var lines = [];
+  words.forEach(function (word) {
+    var test = line ? line + ' ' + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  });
+  if (line) lines.push(line);
+  if (maxLines && lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    var last = lines.length - 1;
+    while (ctx.measureText(lines[last] + '…').width > maxWidth && lines[last].length > 3) lines[last] = lines[last].slice(0, -1);
+    lines[last] += '…';
+  }
+  lines.forEach(function (item, i) { ctx.fillText(item, x, y + i * lineHeight); });
+  return lines.length * lineHeight;
+}
+
+function buildResultCard() {
+  var canvas = document.createElement('canvas');
+  canvas.width = 1080; canvas.height = 1350;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas is not available');
+  var ending = ENDINGS[STATE.finalEnding || computeEnding()];
+  var profile = PROFILES[STATE.lastProfile] || PROFILES[0];
+  var score = typeof STATE.finalScore === 'number' ? STATE.finalScore : Math.round(clamp(STATE.diplomacy * 0.45 + STATE.deterrence * 0.20 + (100 - STATE.tension) * 0.35));
+
+  var bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+  bg.addColorStop(0, '#1b2b36'); bg.addColorStop(.52, '#0b151e'); bg.addColorStop(1, '#050a10');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1350);
+  var glow = ctx.createRadialGradient(840, 240, 15, 840, 240, 560);
+  glow.addColorStop(0, 'rgba(77,166,177,.28)'); glow.addColorStop(1, 'rgba(8,16,24,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, 1080, 900);
+
+  // Decorative radar rings.
+  ctx.save(); ctx.strokeStyle = 'rgba(91,190,181,.18)'; ctx.lineWidth = 2;
+  for (var r = 1; r <= 5; r++) { ctx.beginPath(); ctx.arc(850, 390, r * 76, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(470, 390); ctx.lineTo(1080, 390); ctx.moveTo(850, 10); ctx.lineTo(850, 780); ctx.stroke();
+  ctx.fillStyle = '#36e3b2'; ctx.shadowColor = '#36e3b2'; ctx.shadowBlur = 18;
+  ctx.beginPath(); ctx.arc(930, 310, 8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+  ctx.fillStyle = '#d9bb84'; ctx.font = '700 28px Arial';
+  ctx.fillText(CONFIG.brand + '  /  ΣΤΡΑΤΗΓΙΚΗ ΑΠΟΣΤΟΛΗ', 78, 100);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 76px Arial';
+  ctx.fillText('ΚΡΙΣΗ ΣΤΟ ΚΑΛΩΔΙΟ', 78, 225);
+  ctx.fillStyle = '#d9bb84'; ctx.font = '700 27px Arial';
+  ctx.fillText('ΤΟ ΠΟΛΙΤΙΚΟ ΣΟΥ ΠΡΟΦΙΛ', 80, 360);
+  ctx.fillStyle = '#f2f5f7'; ctx.font = '900 70px Arial';
+  drawWrappedText(ctx, profile[0], 80, 455, 910, 82, 1);
+  ctx.fillStyle = 'rgba(223,233,238,.82)'; ctx.font = '700 27px Arial';
+  ctx.fillText('ΤΕΛΙΚΗ ΕΚΒΑΣΗ', 80, 610);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 56px Arial';
+  drawWrappedText(ctx, ending.title, 80, 700, 920, 68, 2);
+  ctx.fillStyle = '#d9bb84'; ctx.font = '700 28px Arial';
+  ctx.fillText('ΔΕΙΚΤΗΣ ΔΙΑΧΕΙΡΙΣΗΣ', 80, 870);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 112px Arial';
+  ctx.fillText(score + '/100', 80, 1000);
+  ctx.fillStyle = 'rgba(223,233,238,.85)'; ctx.font = '30px Arial';
+  ctx.fillText('Τάση ' + STATE.tension + '%   ·   Διπλωματία ' + STATE.diplomacy + '%', 80, 1090);
+  ctx.fillText('Αποτροπή ' + STATE.deterrence + '%', 80, 1145);
+  ctx.fillStyle = 'rgba(223,233,238,.65)'; ctx.font = '23px Arial';
+  ctx.fillText('17 ΑΠΟΦΑΣΕΙΣ  ·  6 ΠΙΘΑΝΕΣ ΚΑΤΑΛΗΞΕΙΣ  ·  ΥΠΟΘΕΤΙΚΟ ΣΕΝΑΡΙΟ', 80, 1255);
+  ctx.fillStyle = '#d9bb84'; ctx.font = '700 24px Arial';
+  ctx.fillText('i-epikaira.blogspot.com', 80, 1305);
+  return canvas;
+}
+
+function downloadResultCard() {
+  var canvas;
+  try { canvas = buildResultCard(); } catch (e) { toastMessage('Δεν ήταν δυνατή η δημιουργία της κάρτας σε αυτή τη συσκευή.'); return; }
+  function saveBlob(blob) {
+    if (!blob) { toastMessage('Η κάρτα δεν μπόρεσε να δημιουργηθεί.'); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'krisi-sto-kalodio-result.png';
+    root.appendChild(a); a.click(); a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1600);
+    toastMessage('Η κάρτα αποτελέσματος ετοιμάστηκε.');
+  }
+  if (canvas.toBlob) canvas.toBlob(saveBlob, 'image/png');
+  else {
+    try {
+      var link = document.createElement('a'); link.href = canvas.toDataURL('image/png');
+      link.download = 'krisi-sto-kalodio-result.png'; root.appendChild(link); link.click(); link.remove();
+      toastMessage('Η κάρτα αποτελέσματος ετοιμάστηκε.');
+    } catch (e) { toastMessage('Η λήψη της κάρτας δεν υποστηρίζεται από αυτόν τον φυλλομετρητή.'); }
+  }
+}
+
+function shareResultCard() {
+  var canvas;
+  try { canvas = buildResultCard(); } catch (e) { downloadResultCard(); return; }
+  if (!canvas.toBlob) { downloadResultCard(); return; }
+  canvas.toBlob(function (blob) {
+    if (!blob) { downloadResultCard(); return; }
+    try {
+      var file = new File([blob], 'krisi-sto-kalodio-result.png', { type: 'image/png' });
+      var text = resultShareText();
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ title: CONFIG.title, text: text, files: [file] }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') toastMessage('Η κοινοποίηση δεν ολοκληρώθηκε.');
+        });
+      } else {
+        downloadResultCard();
+      }
+    } catch (e) { downloadResultCard(); }
+  }, 'image/png');
+}
+
+function appendSocialLinks(parent) {
+  var text = encodeURIComponent(resultShareText());
+  var url = encodeURIComponent(window.location.href.split('#')[0]);
+  var title = encodeURIComponent(CONFIG.title + ' · ' + ENDINGS[STATE.finalEnding || computeEnding()].title);
+  var links = [
+    ['WhatsApp', 'https://wa.me/?text=' + text],
+    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + url],
+    ['X', 'https://twitter.com/intent/tweet?text=' + title + '&url=' + url],
+    ['Viber', 'viber://forward?text=' + text]
+  ];
+  links.forEach(function (item) {
+    var a = make('a', 'kk-share-link', item[0], parent);
+    a.href = item[1]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+}
+
+function fallbackCopy(text) {
+  var field = document.createElement('textarea');
+  field.value = text; field.setAttribute('readonly', '');
+  field.style.position = 'fixed'; field.style.left = '-9999px'; field.style.opacity = '0';
+  root.appendChild(field); field.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  field.remove();
+  toastMessage(ok ? 'Το αποτέλεσμα αντιγράφηκε. Μπορείς να το μοιραστείς.' : 'Δεν έγινε αντιγραφή. Δοκίμασε ξανά.');
+  return ok;
+}
+
+function recordDiscoveredEnding(key) {
+  try {
+    var found = JSON.parse(window.localStorage.getItem('iep_kalodio_endings') || '[]');
+    if (!Array.isArray(found)) found = [];
+    if (found.indexOf(key) < 0) found.push(key);
+    window.localStorage.setItem('iep_kalodio_endings', JSON.stringify(found));
+    return found.length;
+  } catch (e) { return 1; }
+}
+
+function replayPartB() {
+  STATE.tension = 35; STATE.diplomacy = 50; STATE.deterrence = 50;
+  // Reapply the same first-part choices to restore the initial state for Part B.
+  STATE.answers.forEach(function (answer, i) { applyEffects(EFFECTS[i][answer]); });
+  STATE.sceneB = 0; STATE.phase = 'B';
+  updateDashboard(); renderGameBScene();
+}
+
+function resetAll() {
+STATE.tension = 35; STATE.diplomacy = 50; STATE.deterrence = 50;
+STATE.answers = []; STATE.flags = {}; STATE.phase = 'A'; STATE.sceneB = 0; STATE.lastProfile = 0; STATE.finalEnding = null; STATE.finalScore = null;
+choiceOrders = QUESTIONS.map(function () {
+var order = [0, 1, 2, 3];
+for (var i = order.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+}
+return order;
+});
+updateDashboard(); setProgress();
+}
+
+/* Εκκίνηση */
+updateDashboard();
+setHero('intro');
+setProgress();
+renderIntro();
+})();
+</script>
+</div>
