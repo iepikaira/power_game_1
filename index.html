@@ -461,6 +461,8 @@ root.setAttribute('data-initialised', 'true');
 var CONFIG = {
 brand: 'iEpikaira',
 title: 'Κρίση στο καλώδιο',
+// All shared links point to the public Blogger page, even when hosted on GitHub Pages.
+shareUrl: 'https://i-epikaira.blogspot.com/p/the-power-game-1-3.html',
 dateLine: 'ΙΑΝΟΥΑΡΙΟΣ 2027',
 logEndpoint: '',
 photos: [
@@ -1045,12 +1047,12 @@ function resultShareText() {
   var ending = ENDINGS[key];
   var profile = PROFILES[STATE.lastProfile] || PROFILES[0];
   var score = typeof STATE.finalScore === 'number' ? STATE.finalScore : Math.round(clamp(STATE.diplomacy * 0.45 + STATE.deterrence * 0.20 + (100 - STATE.tension) * 0.35));
-  return CONFIG.title + ' — ' + profile[0] + ' · ' + ending.title + ' · Δείκτης διαχείρισης ' + score + '/100. Εσύ πώς θα διαχειριζόσουν την κρίση; ' + window.location.href.split('#')[0];
+  return CONFIG.title + ' — ' + profile[0] + ' · ' + ending.title + ' · Δείκτης διαχείρισης ' + score + '/100. Εσύ πώς θα διαχειριζόσουν την κρίση; ' + CONFIG.shareUrl;
 }
 
 function shareResult() {
   var text = resultShareText();
-  var url = window.location.href.split('#')[0];
+  var url = CONFIG.shareUrl;
   if (navigator.share) {
     navigator.share({ title: CONFIG.title, text: text, url: url }).catch(function (err) {
       if (!err || err.name !== 'AbortError') toastMessage('Η κοινοποίηση δεν ολοκληρώθηκε.');
@@ -1133,7 +1135,7 @@ function buildResultCard() {
   ctx.fillStyle = 'rgba(223,233,238,.65)'; ctx.font = '23px Arial';
   ctx.fillText('17 ΑΠΟΦΑΣΕΙΣ  ·  6 ΠΙΘΑΝΕΣ ΚΑΤΑΛΗΞΕΙΣ  ·  ΥΠΟΘΕΤΙΚΟ ΣΕΝΑΡΙΟ', 80, 1255);
   ctx.fillStyle = '#d9bb84'; ctx.font = '700 24px Arial';
-  ctx.fillText('i-epikaira.blogspot.com', 80, 1305);
+  ctx.fillText(CONFIG.shareUrl.replace(/^https?:\/\//, ''), 80, 1305);
   return canvas;
 }
 
@@ -1181,7 +1183,7 @@ function shareResultCard() {
 
 function appendSocialLinks(parent) {
   var text = encodeURIComponent(resultShareText());
-  var url = encodeURIComponent(window.location.href.split('#')[0]);
+  var url = encodeURIComponent(CONFIG.shareUrl);
   var title = encodeURIComponent(CONFIG.title + ' · ' + ENDINGS[STATE.finalEnding || computeEnding()].title);
   var links = [
     ['WhatsApp', 'https://wa.me/?text=' + text],
@@ -1247,3 +1249,4 @@ renderIntro();
 })();
 </script>
 </div>
+ how can i change the share link to the page to follwoing https://i-epikaira.blogspot.com/p/the-power-game-1-3.html instead of teh github page
